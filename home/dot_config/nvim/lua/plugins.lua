@@ -20,6 +20,8 @@ vim.pack.add({
 	{ src = "https://github.com/stevearc/quicker.nvim" },
 	{ src = "https://github.com/ghostbuster91/nvim-next" },
 	{ src = "https://github.com/okuuva/auto-save.nvim" },
+	{ src = "https://github.com/mason-org/mason.nvim" },
+	{ src = "https://github.com/Julian/lean.nvim" },
 })
 
 require("mini.icons").setup({})

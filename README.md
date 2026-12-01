@@ -34,3 +34,5 @@ In a fresh Nushell session, run `fnm install --lts --use` to install and activat
 On interactive startup, `nvim-treesitter` installs missing parsers for Bash, CSS, Go, HTML, JavaScript/JSX, JSON, Python, Rust, TOML, TypeScript/TSX, and YAML in the background. Headless runs don't install parsers.
 
 Use `:TSInstall <language>` for additional languages and `:TSUpdate` after updating `nvim-treesitter`.
+
+Use `:Mason` to install optional editor tools. Restart Neovim after installing a language server so the config can detect it. Lean support uses an existing Elan toolchain; it does not install Lean.
