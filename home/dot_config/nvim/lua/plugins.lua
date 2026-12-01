@@ -17,6 +17,8 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 	{ src = "https://github.com/bekaboo/dropbar.nvim" },
 	{ src = "https://github.com/RRethy/vim-illuminate" },
+	{ src = "https://github.com/stevearc/quicker.nvim" },
+	{ src = "https://github.com/ghostbuster91/nvim-next" },
 })
 
 require("mini.icons").setup({})
