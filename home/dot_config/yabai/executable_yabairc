@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+yabai=/opt/local/bin/yabai
+
+# Leave windows untiled so the manual grid presets can place them.
+"$yabai" -m config layout float
+
+for side in top bottom left right; do
+    "$yabai" -m config "${side}_padding" 8
+done
+"$yabai" -m config window_gap 8

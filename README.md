@@ -44,3 +44,7 @@ Use `:Mason` to install optional editor tools. Restart Neovim after installing a
 Install [Karabiner-Elements](https://karabiner-elements.pqrs.org/), apply chezmoi, then enable the four **Sander's keyboard layers** rules in **Complex Modifications**. Chezmoi adds the rules without replacing your Karabiner profile.
 
 Tap `;` to type it, or hold it with `A W E R S D F X C V` for `! @ # $ % ^ & * ( )` on a US layout. Right Shift stays a normal Shift key, and the rules leave the physical `1`–`8` keys alone.
+
+## Window management
+
+Chezmoi installs `~/.config/yabai/yabairc` but does not start yabai. The config starts in floating mode for manual layouts and keeps the old 8 px padding and gap settings. To start it after applying, grant yabai Accessibility access and run `/opt/local/bin/yabai --start-service`. This config does not load the scripting addition or ask you to disable SIP.
