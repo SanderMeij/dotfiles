@@ -18,4 +18,5 @@ macports:
     - rust
     - skhd
     - tlrc
+    - tree-sitter-cli
     - yabai

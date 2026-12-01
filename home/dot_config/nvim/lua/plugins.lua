@@ -12,6 +12,9 @@ vim.pack.add({
 	{ src = "https://github.com/kylechui/nvim-surround" },
 	{ src = "https://github.com/chrisgrieser/nvim-various-textobjs" },
 	{ src = "https://github.com/0xAdk/full_visual_line.nvim" },
+	{ src = "https://github.com/kevinhwang91/promise-async" },
+	{ src = "https://github.com/kevinhwang91/nvim-ufo" },
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 })
 
 require("mini.icons").setup({})

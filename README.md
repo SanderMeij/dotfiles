@@ -28,3 +28,7 @@ The shell config uses Nushell's default macOS directory (`~/Library/Application 
 Chezmoi generates the Atuin autoload script after applying the shell files. `Ctrl+R` opens Atuin history; the Up Arrow keeps its normal behavior. Setup does not import history or log in to Atuin sync.
 
 In a fresh Nushell session, run `fnm install --lts --use` to install and activate Node.js. For a project with an `.envrc`, review the file and run `direnv allow` once to enable it. Carapace provides Tab completions for external commands.
+
+## Neovim
+
+The config uses `nvim-treesitter` on its `main` branch. In Neovim, use `:TSInstall go` (or another language) to install a parser, then reopen the buffer to enable highlighting. Run `:TSUpdate` after updating the plugin. Parsers aren't installed automatically.
