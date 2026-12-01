@@ -3,7 +3,7 @@ set -eu
 
 yabai=/opt/local/bin/yabai
 
-# Leave windows untiled so the manual grid presets can place them.
+# Don't rearrange windows automatically.
 "$yabai" -m config layout float
 
 for side in top bottom left right; do

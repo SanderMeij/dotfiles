@@ -1,0 +1,3 @@
+# Focus the app, or launch it if it isn't running.
+alt - a : /usr/bin/open -b com.google.Chrome
+alt - f : /usr/bin/open -b com.superlogical.rex

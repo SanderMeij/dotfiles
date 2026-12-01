@@ -47,4 +47,6 @@ Tap `;` to type it, or hold it with `A W E R S D F X C V` for `! @ # $ % ^ & * (
 
 ## Window management
 
-Chezmoi installs `~/.config/yabai/yabairc` but does not start yabai. The config starts in floating mode for manual layouts and keeps the old 8 px padding and gap settings. To start it after applying, grant yabai Accessibility access and run `/opt/local/bin/yabai --start-service`. This config does not load the scripting addition or ask you to disable SIP.
+Chezmoi installs `~/.config/yabai/yabairc` but does not start yabai. The config uses floating mode and keeps the old 8 px padding and gap settings. To start it after applying, grant yabai Accessibility access and run `/opt/local/bin/yabai --start-service`. This config does not load the scripting addition or ask you to disable SIP.
+
+`skhd` works independently of yabai. After applying, grant skhd Accessibility access and run `/opt/local/bin/skhd --start-service`. `Option+A` opens or focuses Google Chrome; `Option+F` opens or focuses Rex. Neither shortcut moves or resizes windows.
