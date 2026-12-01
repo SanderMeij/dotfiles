@@ -3,6 +3,12 @@ use prompt.nu
 
 path add /opt/local/sbin /opt/local/bin
 
+if not (which fnm | is-empty) {
+    let fnm_env = (^fnm env --json | from json)
+    load-env $fnm_env
+    path add ($fnm_env.FNM_MULTISHELL_PATH | path join bin)
+}
+
 $env.PROMPT_COMMAND = {|| prompt left }
 $env.PROMPT_COMMAND_RIGHT = {|| prompt right }
 $env.PROMPT_INDICATOR = {|| ' ' }
