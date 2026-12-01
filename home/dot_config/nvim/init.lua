@@ -2,6 +2,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 require("options")
+vim.cmd.colorscheme("sander")
 require("plugins")
 require("completion")
 require("statusline")
