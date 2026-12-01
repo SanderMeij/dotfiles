@@ -1,3 +1,3 @@
-# Focus the app, or launch it if it isn't running.
-alt - a : /usr/bin/open -b com.google.Chrome
+# Activate Chrome without sending it a reopen event.
+alt - a : /usr/bin/osascript -l JavaScript "$HOME/.config/skhd/focus-chrome.js"
 alt - f : /usr/bin/open -b com.superlogical.rex
