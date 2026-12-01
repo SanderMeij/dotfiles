@@ -1,0 +1,59 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+
+for app in /Applications/Raycast.app "$HOME/Applications/Raycast.app"; do
+    if [ -e "$app" ] || [ -L "$app" ]; then exit 0; fi
+done
+
+case {{ .chezmoi.arch | quote }} in
+    amd64)
+        url='https://releases.raycast.com/releases/1.104.39/download?build=x86_64'
+        sha256='ce6949c3f176b6d8d104d846e0a02a055a0b62b4a790dcb2f711e00cc54a8f4c'
+        ;;
+    arm64)
+        macos=$(sw_vers -productVersion)
+        if [ "${macos%%.*}" -lt 26 ]; then
+            printf '%s\n' 'Raycast 2 requires macOS Tahoe or later; skipping installation.' >&2
+            exit 0
+        fi
+        url='https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.14.1.0'
+        sha256='a043158c0f68c53104ae486a45f7b2752e3899be661cbd046ee488b02e3e341c'
+        ;;
+    *) printf '%s\n' 'No Raycast installer for this architecture.' >&2; exit 0 ;;
+esac
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-raycast.XXXXXXXX")
+stage=
+mounted=0
+cleanup() {
+    if [ -n "$stage" ]; then rm -rf "$stage"; fi
+    if [ "$mounted" -eq 1 ]; then hdiutil detach -quiet "$work/mount" || return; fi
+    rm -rf "$work"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 180 "$url" -o "$work/raycast.dmg"
+(cd "$work" && printf '%s  raycast.dmg\n' "$sha256" | shasum -a 256 -c)
+mkdir "$work/mount"
+hdiutil attach -quiet -readonly -nobrowse -mountpoint "$work/mount" "$work/raycast.dmg"
+mounted=1
+
+app="$work/mount/Raycast.app"
+codesign --verify --deep --strict -R='anchor apple generic and identifier "com.raycast.macos" and certificate leaf[subject.OU] = "SY64MV22J9"' "$app"
+spctl --assess --type execute "$app"
+
+applications=/Applications
+if [ ! -w "$applications" ]; then
+    applications="$HOME/Applications"
+    mkdir -p "$applications"
+fi
+stage=$(mktemp -d "$applications/.dotfiles-raycast.XXXXXXXX")
+ditto "$app" "$stage/Raycast.app"
+target="$applications/Raycast.app"
+if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+    mv "$stage/Raycast.app" "$target"
+    printf 'Installed %s\n' "$target"
+fi
+{{ end -}}

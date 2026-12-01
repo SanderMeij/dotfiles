@@ -19,7 +19,7 @@ Managed with chezmoi. The first target is macOS with MacPorts; `home/` is the ch
 
 On the first apply and when the rendered installer changes, chezmoi installs missing ports listed in [`home/.chezmoidata/macports.yaml`](home/.chezmoidata/macports.yaml). The installer may prompt for `sudo`. It only requests installation of missing ports; it does not run upgrade or uninstall commands. On other platforms it does nothing.
 
-The package list installs `fnm`, not Node.js itself. Rex, Raycast, and Karabiner are not installed by this step.
+The package list installs `fnm`, not Node.js itself. Rex and Karabiner are installed separately. A chezmoi hook installs Raycast if it is missing.
 
 ## Nushell
 
@@ -50,3 +50,7 @@ Tap `;` to type it, or hold it with `A W E R S D F X C V` for `! @ # $ % ^ & * (
 Chezmoi installs `~/.config/yabai/yabairc` but does not start yabai. The config uses floating mode and keeps the old 8 px padding and gap settings. To start it after applying, grant yabai Accessibility access and run `/opt/local/bin/yabai --start-service`. This config does not load the scripting addition or ask you to disable SIP.
 
 `skhd` works independently of yabai. After applying, grant skhd Accessibility access and run `/opt/local/bin/skhd --start-service`. `Option+A` activates Google Chrome without opening another window if it is already running; `Option+F` opens or focuses Rex. Neither shortcut moves or resizes windows.
+
+## Raycast
+
+Chezmoi installs Raycast to `/Applications` when writable, or `~/Applications` otherwise. It verifies the official download and leaves existing copies alone. Intel Macs get the compatible Raycast 1 build; Apple Silicon Macs get Raycast 2, which requires macOS Tahoe or later. Open Raycast yourself to finish its onboarding.
