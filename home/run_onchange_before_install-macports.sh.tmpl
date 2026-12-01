@@ -1,0 +1,23 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+
+port=/opt/local/bin/port
+if [ ! -x "$port" ]; then
+    printf '%s\n' 'Install MacPorts before running chezmoi apply: https://www.macports.org/install.php' >&2
+    exit 1
+fi
+
+active=$("$port" -q echo active)
+active=$(printf '%s\n' "$active" | awk '{print $1}')
+set --
+for package in{{ range .macports.packages }} {{ . | quote }}{{ end }}; do
+    if ! printf '%s\n' "$active" | grep -Fxq -- "$package"; then
+        set -- "$@" "$package"
+    fi
+done
+
+if [ "$#" -gt 0 ]; then
+    exec /usr/bin/sudo "$port" install "$@"
+fi
+{{ end -}}

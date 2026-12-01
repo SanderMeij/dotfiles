@@ -1,0 +1,21 @@
+macports:
+  packages:
+    - atuin
+    - carapace
+    - cargo
+    - direnv
+    - ffmpeg
+    - fnm
+    - fzf
+    - go
+    - ImageMagick
+    - jq
+    - jujutsu
+    - neovim
+    - nushell
+    - python314
+    - ripgrep
+    - rust
+    - skhd
+    - tlrc
+    - yabai
