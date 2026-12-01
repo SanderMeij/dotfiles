@@ -38,3 +38,9 @@ On interactive startup, `nvim-treesitter` installs missing parsers for Bash, CSS
 Use `:TSInstall <language>` for additional languages and `:TSUpdate` after updating `nvim-treesitter`.
 
 Use `:Mason` to install optional editor tools. Restart Neovim after installing a language server so the config can detect it. Lean support uses an existing Elan toolchain; it does not install Lean.
+
+## Karabiner
+
+Install [Karabiner-Elements](https://karabiner-elements.pqrs.org/), apply chezmoi, then enable the four **Sander's keyboard layers** rules in **Complex Modifications**. Chezmoi adds the rules without replacing your Karabiner profile.
+
+Tap `;` to type it, or hold it with `A W E R S D F X C V` for `! @ # $ % ^ & * ( )` on a US layout. Right Shift stays a normal Shift key, and the rules leave the physical `1`–`8` keys alone.
