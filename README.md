@@ -31,4 +31,6 @@ In a fresh Nushell session, run `fnm install --lts --use` to install and activat
 
 ## Neovim
 
-The config uses `nvim-treesitter` on its `main` branch. In Neovim, use `:TSInstall go` (or another language) to install a parser, then reopen the buffer to enable highlighting. Run `:TSUpdate` after updating the plugin. Parsers aren't installed automatically.
+On interactive startup, `nvim-treesitter` installs missing parsers for Bash, CSS, Go, HTML, JavaScript/JSX, JSON, Python, Rust, TOML, TypeScript/TSX, and YAML in the background. Headless runs don't install parsers.
+
+Use `:TSInstall <language>` for additional languages and `:TSUpdate` after updating `nvim-treesitter`.
