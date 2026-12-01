@@ -5,7 +5,8 @@ local capabilities = require("blink.cmp").get_lsp_capabilities({
 })
 vim.lsp.config("*", { capabilities = capabilities })
 
-for _, name in ipairs({ "lua_ls", "gopls", "rust_analyzer" }) do
+local servers = { "lua_ls", "gopls", "rust_analyzer", "ts_ls", "denols", "cssls", "jsonls" }
+for _, name in ipairs(servers) do
 	local cmd = vim.lsp.config[name].cmd
 	if vim.fn.executable(cmd[1]) == 1 then
 		vim.lsp.enable(name)
