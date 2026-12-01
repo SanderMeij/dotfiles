@@ -10,7 +10,19 @@ local function switch_to(source)
 	end
 end
 
+local indent_colors = {
+	"Invisible", "Green50", "Cyan50", "Blue50", "Violet50", "Magenta50", "Red50", "Orange50", "Yellow50",
+	"Orange50", "Red50", "Magenta50", "Violet50", "Blue50", "Cyan50", "Green50",
+}
+
 snacks.setup({
+	bigfile = { enabled = true },
+	indent = {
+		enabled = true,
+		indent = { char = "┆", hl = indent_colors },
+		scope = { hl = indent_colors },
+	},
+	notifier = { enabled = true },
 	picker = {
 		enabled = true,
 		sources = {

@@ -15,6 +15,8 @@ vim.pack.add({
 	{ src = "https://github.com/kevinhwang91/promise-async" },
 	{ src = "https://github.com/kevinhwang91/nvim-ufo" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+	{ src = "https://github.com/bekaboo/dropbar.nvim" },
+	{ src = "https://github.com/RRethy/vim-illuminate" },
 })
 
 require("mini.icons").setup({})
