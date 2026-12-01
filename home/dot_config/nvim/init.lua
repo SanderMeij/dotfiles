@@ -4,3 +4,4 @@ vim.g.maplocalleader = " "
 require("options")
 require("plugins")
 require("statusline")
+require("keymaps")
