@@ -1,6 +1,3 @@
 {{ if ne .chezmoi.os "darwin" -}}
 Library
 {{ end -}}
-
-# Don't deploy the partial Neovim config until it's ready to start.
-.config/nvim

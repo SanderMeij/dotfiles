@@ -31,6 +31,8 @@ In a fresh Nushell session, run `fnm install --lts --use` to install and activat
 
 ## Neovim
 
+Chezmoi deploys the config to `~/.config/nvim`. Review `chezmoi diff` before applying if you already have a Neovim config. On first launch, `vim.pack` downloads the plugin revisions in `nvim-pack-lock.json`.
+
 On interactive startup, `nvim-treesitter` installs missing parsers for Bash, CSS, Go, HTML, JavaScript/JSX, JSON, Python, Rust, TOML, TypeScript/TSX, and YAML in the background. Headless runs don't install parsers.
 
 Use `:TSInstall <language>` for additional languages and `:TSUpdate` after updating `nvim-treesitter`.
