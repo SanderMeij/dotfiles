@@ -20,3 +20,9 @@ Managed with chezmoi. The first target is macOS with MacPorts; `home/` is the ch
 On the first apply and when the rendered installer changes, chezmoi installs missing ports listed in [`home/.chezmoidata/macports.yaml`](home/.chezmoidata/macports.yaml). The installer may prompt for `sudo`. It only requests installation of missing ports; it does not run upgrade or uninstall commands. On other platforms it does nothing.
 
 The package list installs `fnm`, not Node.js itself. Rex, Raycast, and Karabiner are not installed by this step.
+
+## Nushell
+
+The shell config uses Nushell's default macOS directory (`~/Library/Application Support/nushell`). The two-sided prompt keeps the old colors, exit-status indicator, and Git status bubbles without requiring a multiplexer or a Git-status plugin. Use a Nerd Font in Rex to render the icons.
+
+Chezmoi generates the Atuin autoload script after applying the shell files. `Ctrl+R` opens Atuin history; the Up Arrow keeps its normal behavior. Setup does not import history or log in to Atuin sync.

@@ -1,0 +1,18 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+
+exec nu --no-config-file -c '
+    let target = ($nu.data-dir | path join vendor autoload atuin.nu)
+    let init = (^atuin init nu --disable-up-arrow | complete)
+    if $init.exit_code != 0 {
+        error make {msg: $"Unable to generate Atuin init: ($init.stderr | str trim)"}
+    }
+
+    mkdir ($target | path dirname)
+    if not ($target | path exists) or (open --raw $target) != $init.stdout {
+        $init.stdout | save --force $target
+    }
+'
+{{ end -}}
