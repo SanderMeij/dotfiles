@@ -9,6 +9,9 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/NeogitOrg/neogit" },
 	{ src = "https://github.com/nvim-mini/mini.diff" },
+	{ src = "https://github.com/kylechui/nvim-surround" },
+	{ src = "https://github.com/chrisgrieser/nvim-various-textobjs" },
+	{ src = "https://github.com/0xAdk/full_visual_line.nvim" },
 })
 
 require("mini.icons").setup({})
