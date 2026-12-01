@@ -1,7 +1,0 @@
-alt - a: ~/.config/yabai/layout.nu 1
-alt - s: ~/.config/yabai/layout.nu 2
-alt - d: ~/.config/yabai/layout.nu 3
-
-alt - j: bash ~/.config/skhd/j
-alt - k: bash ~/.config/skhd/k
-alt - l: bash ~/.config/skhd/l
