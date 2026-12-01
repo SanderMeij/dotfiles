@@ -1,5 +1,13 @@
 $env.config.show_banner = false
 
+$env.config.keybindings ++= [{
+    name: open_neovim
+    modifier: control
+    keycode: char_e
+    mode: [emacs, vi_normal, vi_insert]
+    event: { send: executehostcommand, cmd: 'nvim' }
+}]
+
 if not (which direnv | is-empty) {
     $env.config.hooks.pre_prompt ++= [{||
         let exported = (^direnv export json | complete)
