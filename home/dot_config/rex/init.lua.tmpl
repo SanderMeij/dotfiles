@@ -25,7 +25,11 @@ rex.action {
       focus = true,
       layout = rex.layout.block {
         flavor = "com.superlogical.terminal.shell",
-        options = { shell = "none", command = command, path_prepend = { "/opt/local/bin", "/opt/local/sbin" } },
+        options = {
+          shell = "none",
+          command = command,
+          path_prepend = { {{ printf "%s/.local/bin" .chezmoi.homeDir | quote }}, "/opt/local/bin", "/opt/local/sbin" },
+        },
       },
     }
     if err then error(err, 0) end
