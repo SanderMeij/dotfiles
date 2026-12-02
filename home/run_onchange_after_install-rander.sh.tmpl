@@ -6,31 +6,12 @@ export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
 work=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-rander.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
-revision=973da2c9c91d9661c1967e1ab708de67648b80e8
+# feature/macos-state-dir, pinned so the build does not follow a moving branch.
+revision=4a800e6013ac4aabb1f89bb64e168a2ae195191c
 src="$work/source"
 git init -q "$src"
 git -C "$src" fetch -q --depth=1 https://github.com/SanderMeij/rander.git "$revision"
 git -C "$src" checkout -q --detach "$revision"
-
-# dirs::state_dir() is None on macOS. Keep Linux behavior and fall back to Application Support.
-git -C "$src" apply <<'PATCH'
-diff --git a/src/main.rs b/src/main.rs
---- a/src/main.rs
-+++ b/src/main.rs
-@@ -38,6 +38,11 @@
- fn handle_command(matches: &clap::ArgMatches) -> rusqlite::Result<()> {
-     if let Some(name) = matches.get_one::<String>("name") {
--        let db_file = format!("{}/rander/{}.db", state_dir().unwrap().display(), name);
-+        let state = std::env::var_os("XDG_STATE_HOME")
-+            .map(std::path::PathBuf::from)
-+            .filter(|path| path.is_absolute())
-+            .or_else(state_dir).or_else(dirs::data_local_dir)
-+            .expect("Unable to locate a state directory");
-+        let db_file = format!("{}/rander/{}.db", state.display(), name);
-         let db_file_path = Path::new(&db_file);
-         let new_db = !db_file_path.exists();
-         if new_db {
-PATCH
 
 cargo build --release --locked --manifest-path "$src/Cargo.toml" --target-dir "$work/target"
 mkdir -p "$HOME/.local/bin"
