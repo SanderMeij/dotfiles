@@ -2,6 +2,7 @@ use std/util 'path add'
 use prompt.nu
 
 path add /opt/local/sbin /opt/local/bin
+path add ($nu.home-dir | path join .local bin)
 
 if not (which fnm | is-empty) {
     let fnm_env = (^fnm env --json | from json)
