@@ -1,5 +1,6 @@
 {{ if ne .chezmoi.os "darwin" -}}
 Library
 .config/karabiner
+.config/rex
 .config/skhd
 {{ end -}}

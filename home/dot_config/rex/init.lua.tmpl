@@ -1,0 +1,37 @@
+rex.action {
+  name = "project_launcher",
+  title = "Select Project",
+  run = function(ctx)
+    local command = {
+      "/opt/local/bin/nu", "--no-config-file",
+      {{ printf "%s/Library/Application Support/nushell/rex-project.nu" .chezmoi.homeDir | quote }},
+      "--height", "100%",
+    }
+    if ctx.client_id and (ctx.origin == "key" or ctx.origin == "palette") then
+      command[#command + 1] = "--client"
+      command[#command + 1] = ctx.client_id
+    end
+
+    local window_id
+    if ctx.block_id then
+      local block, err = rex.session.describe_block { block_id = ctx.block_id }
+      if err then error(err, 0) end
+      window_id = block.block.window_id
+    end
+
+    local layer, err = rex.session.new_layer {
+      window_id = window_id,
+      bounds = { 0.1, 0.2, 0.8, 0.6 },
+      focus = true,
+      layout = rex.layout.block {
+        flavor = "com.superlogical.terminal.shell",
+        options = { shell = "none", command = command, path_prepend = { "/opt/local/bin", "/opt/local/sbin" } },
+      },
+    }
+    if err then error(err, 0) end
+    return { layer_id = layer.layer_id }
+  end,
+}
+
+rex.bind("ctrl+a>ctrl+space", "project_launcher")
+rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })

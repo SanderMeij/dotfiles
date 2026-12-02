@@ -1,5 +1,5 @@
-def pick [items: list<string>, prompt: string] {
-    let result = ($items | str join (char nul) | ^fzf --read0 --print0 --no-sort --reverse --height=40% --prompt $prompt | complete)
+def pick [items: list<string>, prompt: string, height: string] {
+    let result = ($items | str join (char nul) | ^fzf --read0 --print0 --no-sort --reverse --height $height --prompt $prompt | complete)
     if $result.exit_code in [1 130] { return null }
     if $result.exit_code != 0 { error make { msg: ($result.stderr | str trim) } }
     $result.stdout | split row (char nul) | first
@@ -25,29 +25,29 @@ def project-label [path: string] {
     } else { $path }
 }
 
-def select-client [] {
+def select-client [height: string] {
     if ($env.REX_CLIENT? | is-not-empty) { return $env.REX_CLIENT }
     let clients = (^rex client ls --json | from json | get clients | where {|c| $c.connection_state == 'connected' and $c.info?.kind? == 'app' })
     if ($clients | is-empty) { error make { msg: 'Open the Rex app before selecting a project.' } }
     if ($clients | length) == 1 { return $clients.0.client_id }
     let options = ($clients | each {|c| { title: $"($c.info.label? | default 'Rex')  ($c.client_id)", id: $c.client_id } })
-    let selected = (pick ($options | get title) 'Rex client> ')
+    let selected = (pick ($options | get title) 'Rex client> ' $height)
     if $selected == null { return null }
     $options | where title == $selected | get 0.id
 }
 
 # Fuzzy-pick a local repository and open or reuse its Rex session.
-export def main [--root: path = ~/development, --client: string] {
+export def main [--root: path = ~/development, --client: string, --height: string = '40%'] {
     let projects = (project-paths $root | each {|path| { label: (project-label $path), path: $path } })
     if ($projects | is-empty) { error make { msg: 'No Git or Jujutsu projects found.' } }
     let existing = (^rex ls --json | from json | get sessions | get label?)
     let ordered = ($projects | where {|p| $p.label in $existing } | append ($projects | where {|p| $p.label not-in $existing }))
-    let selected = (pick ($ordered | get label) 'Project> ')
+    let selected = (pick ($ordered | get label) 'Project> ' $height)
     if $selected == null { return }
     let project = ($projects | where label == $selected | first)
     if not ($project.path | path exists) { error make { msg: 'Selected project no longer exists.' } }
 
-    let target = if $client != null { $client } else { select-client }
+    let target = if $client != null { $client } else { select-client $height }
     if $target == null { return }
 
     let matches = (^rex ls --json | from json | get sessions | where label == $project.label)
