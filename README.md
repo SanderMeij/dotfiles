@@ -29,6 +29,8 @@ Chezmoi generates the Atuin autoload script after applying the shell files. `Ctr
 
 In a fresh Nushell session, run `fnm install --lts --use` to install and activate Node.js. For a project with an `.envrc`, review the file and run `direnv allow` once to enable it. Carapace provides Tab completions for external commands.
 
+Run `rex-project` in Nushell to select a Git or Jujutsu project with `fzf`. It searches `~/development` (or `--root <path>`) plus `~/dotfiles`. Projects with an existing path-labeled Rex session appear first; selecting one reuses it, otherwise the launcher creates a shell session in the project. If multiple Rex apps are connected, choose the destination app or supply `--client <id>`. Rex Remote Control must be enabled for session switching.
+
 ## Neovim
 
 Chezmoi deploys the config to `~/.config/nvim`. Review `chezmoi diff` before applying if you already have a Neovim config. On first launch, `vim.pack` downloads the plugin revisions in `nvim-pack-lock.json`.

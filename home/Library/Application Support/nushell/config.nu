@@ -1,3 +1,5 @@
+use rex-project.nu
+
 $env.config.show_banner = false
 
 $env.config.keybindings ++= [{
