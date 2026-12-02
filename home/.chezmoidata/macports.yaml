@@ -3,7 +3,10 @@ macports:
     - atuin
     - carapace
     - cargo
+    - colima
     - direnv
+    - docker
+    - docker-buildx-plugin
     - ffmpeg
     - fnm
     - fzf
@@ -11,6 +14,7 @@ macports:
     - ImageMagick
     - jq
     - jujutsu
+    - just
     - neovim
     - nushell
     - python314

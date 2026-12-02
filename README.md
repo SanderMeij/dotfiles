@@ -54,3 +54,7 @@ Chezmoi installs `~/.config/yabai/yabairc` but does not start yabai. The config 
 ## Raycast
 
 Chezmoi installs Raycast to `/Applications` when writable, or `~/Applications` otherwise. It verifies the official download and leaves existing copies alone. Intel Macs get the compatible Raycast 1 build; Apple Silicon Macs get Raycast 2, which requires macOS Tahoe or later. Open Raycast yourself to finish its onboarding.
+
+## Containers
+
+MacPorts installs the Docker CLI, Buildx for `docker build`, and Colima for a local Docker engine. Start or stop the engine on demand with `colima start` and `colima stop`. Once it is running, `docker run --rm hello-world` and `docker build -t my-image .` (from a directory containing a Dockerfile) work normally.
