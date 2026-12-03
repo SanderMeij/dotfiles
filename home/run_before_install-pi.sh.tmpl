@@ -1,0 +1,27 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+launcher="$HOME/.pi/agent/bin/pi"
+if [ -x "$launcher" ] || command -v pi >/dev/null 2>&1; then
+    exit 0
+fi
+if [ -e "$launcher" ] || [ -L "$launcher" ]; then
+    printf 'Existing Pi launcher is not executable: %s\n' "$launcher" >&2
+    exit 1
+fi
+
+# Prefer Pi's own bin directory and private Node runtime. Exclude Homebrew so
+# the official installer uses standalone Node if a suitable runtime is missing.
+export PATH="$HOME/.pi/agent/bin:${XDG_DATA_HOME:-$HOME/.local/share}/pi-node/current/bin:/opt/local/bin:/opt/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin"
+# A chezmoi invocation inside Pi must not reuse the parent process's install root.
+unset PI_MANAGED_INSTALL_ROOT PI_CODING_AGENT_DIR PI_LEGACY_INSTALL
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-pi.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 https://pi.dev/install.sh -o "$work/install.sh"
+# Keep the install confirmation on /dev/tty, but don't launch an interactive
+# Pi session when installation finishes (the installer checks stdout's TTY).
+TERM=dumb /bin/sh "$work/install.sh" | /bin/cat
+"$launcher" --version
+{{ end -}}
