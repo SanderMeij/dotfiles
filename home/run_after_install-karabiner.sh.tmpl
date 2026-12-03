@@ -1,0 +1,47 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+
+for app in /Applications/Karabiner-Elements.app "$HOME/Applications/Karabiner-Elements.app"; do
+    if [ -e "$app" ] || [ -L "$app" ]; then exit 0; fi
+done
+# Do not repair a partial or previously installed copy automatically.
+if pkgutil --pkg-info org.pqrs.Karabiner-Elements >/dev/null 2>&1; then
+    printf 'Karabiner installation receipt already exists; skipping installation.\n' >&2
+    exit 0
+fi
+
+macos=$(sw_vers -productVersion)
+if [ "${macos%%.*}" -lt 13 ]; then
+    printf 'Karabiner 17 requires macOS 13 or newer; skipping installation.\n' >&2
+    exit 0
+fi
+
+url='https://github.com/pqrs-org/Karabiner-Elements/releases/download/v17.0.0/Karabiner-Elements-17.0.0.dmg'
+sha256='97730c7d4dc831cf2fb5b5ee534ed19f885b205bf8470bf6b201f932046a53aa'
+work=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-karabiner.XXXXXXXX")
+mounted=0
+cleanup() {
+    if [ "$mounted" -eq 1 ]; then hdiutil detach -quiet "$work/mount" || return; fi
+    rm -rf "$work"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 180 "$url" -o "$work/karabiner.dmg"
+(cd "$work" && printf '%s  %s\n' "$sha256" karabiner.dmg | shasum -a 256 -c)
+mkdir "$work/mount"
+hdiutil attach -quiet -readonly -nobrowse -mountpoint "$work/mount" "$work/karabiner.dmg"
+mounted=1
+
+pkg="$work/mount/Karabiner-Elements.pkg"
+signature=$(LC_ALL=C pkgutil --check-signature "$pkg")
+if ! printf '%s\n' "$signature" | grep -Fq '1. Developer ID Installer: Fumihiko Takayama (G43BCU2T37)'; then
+    printf 'Unexpected Karabiner installer signature; refusing installation.\n' >&2
+    exit 1
+fi
+spctl --assess --type install "$pkg"
+
+# The official package installs privileged components and may prompt for sudo.
+/usr/bin/sudo /usr/sbin/installer -pkg "$pkg" -target /
+{{ end -}}

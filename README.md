@@ -19,7 +19,7 @@ Managed with chezmoi. The first target is macOS with MacPorts; `home/` is the ch
 
 On the first apply and when the rendered installer changes, chezmoi installs missing ports listed in [`home/.chezmoidata/macports.yaml`](home/.chezmoidata/macports.yaml). The installer may prompt for `sudo`. It only requests installation of missing ports; it does not run upgrade or uninstall commands. On other platforms it does nothing.
 
-The package list installs `fnm`, not Node.js itself. Chezmoi hooks install Rex and Raycast if they are missing. Karabiner is installed separately.
+The package list installs `fnm`, not Node.js itself. Chezmoi hooks install Rex, Raycast, and Karabiner if they are missing.
 
 ## Nushell
 
@@ -49,7 +49,9 @@ Use `:Mason` to install optional editor tools. Restart Neovim after installing a
 
 ## Karabiner
 
-Install [Karabiner-Elements](https://karabiner-elements.pqrs.org/), apply chezmoi, then enable the four **Sander's keyboard layers** rules in **Complex Modifications**. Chezmoi adds the rules without replacing your Karabiner profile.
+Chezmoi installs [Karabiner-Elements](https://karabiner-elements.pqrs.org/) 17.0.0 on macOS 13 or newer if there is no existing copy or installation receipt. It checks the official download checksum and notarized installer signature before running the system installer with `sudo`. Existing installations are not upgraded or repaired automatically.
+
+After applying, open Karabiner and approve any required system extension and input permissions in macOS. Enable the four **Sander's keyboard layers** rules in **Complex Modifications**. Chezmoi adds the rules without replacing your Karabiner profile.
 
 Tap `;` to type it, or hold it with `A W E R S D F X C V` for `! @ # $ % ^ & * ( )` on a US layout. Right Shift stays a normal Shift key, and the rules leave the physical `1`–`8` keys alone.
 
