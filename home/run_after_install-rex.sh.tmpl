@@ -1,0 +1,51 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+
+for app in /Applications/Rex.app "$HOME/Applications/Rex.app"; do
+    if [ -e "$app" ] || [ -L "$app" ]; then exit 0; fi
+done
+
+macos=$(sw_vers -productVersion)
+if [ "${macos%%.*}" -lt 15 ]; then
+    printf 'Rex requires macOS 15 or newer; skipping installation.\n' >&2
+    exit 0
+fi
+
+# Universal build 2200, the version tested with the managed Rex configuration.
+url='https://blob.superlogical.com/public/rex-app/preview/Rex-0.1.0-2200.dmg'
+sha256='d6b4790cb61b42d2af8eb459e96eef2900426c8fb9a3137d0b277bb2c2436116'
+work=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-rex.XXXXXXXX")
+stage=
+mounted=0
+cleanup() {
+    if [ -n "$stage" ]; then rm -rf "$stage"; fi
+    if [ "$mounted" -eq 1 ]; then hdiutil detach -quiet "$work/mount" || return; fi
+    rm -rf "$work"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 180 "$url" -o "$work/rex.dmg"
+(cd "$work" && printf '%s  %s\n' "$sha256" rex.dmg | shasum -a 256 -c)
+mkdir "$work/mount"
+hdiutil attach -quiet -readonly -nobrowse -mountpoint "$work/mount" "$work/rex.dmg"
+mounted=1
+
+app="$work/mount/Rex.app"
+codesign --verify --deep --strict -R='anchor apple generic and identifier "com.superlogical.rex" and certificate leaf[subject.OU] = "AG92C3PT77"' "$app"
+spctl --assess --type execute "$app"
+
+applications=/Applications
+if [ ! -w "$applications" ]; then
+    applications="$HOME/Applications"
+    mkdir -p "$applications"
+fi
+stage=$(mktemp -d "$applications/.dotfiles-rex.XXXXXXXX")
+ditto "$app" "$stage/Rex.app"
+target="$applications/Rex.app"
+if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+    mv "$stage/Rex.app" "$target"
+    printf 'Installed %s\n' "$target"
+fi
+{{ end -}}

@@ -19,7 +19,7 @@ Managed with chezmoi. The first target is macOS with MacPorts; `home/` is the ch
 
 On the first apply and when the rendered installer changes, chezmoi installs missing ports listed in [`home/.chezmoidata/macports.yaml`](home/.chezmoidata/macports.yaml). The installer may prompt for `sudo`. It only requests installation of missing ports; it does not run upgrade or uninstall commands. On other platforms it does nothing.
 
-The package list installs `fnm`, not Node.js itself. Rex and Karabiner are installed separately. A chezmoi hook installs Raycast if it is missing.
+The package list installs `fnm`, not Node.js itself. Chezmoi hooks install Rex and Raycast if they are missing. Karabiner is installed separately.
 
 ## Nushell
 
@@ -30,6 +30,10 @@ Chezmoi generates the Atuin autoload script after applying the shell files. `Ctr
 In a fresh Nushell session, run `fnm install --lts --use` to install and activate Node.js. For a project with an `.envrc`, review the file and run `direnv allow` once to enable it. Carapace provides Tab completions for external commands.
 
 Run `rex-project` in Nushell to select a Git or Jujutsu project with `fzf`. It searches `~/development` (or `--root <path>`) plus `~/dotfiles`. The currently attached Rex session is excluded. Projects with other existing path-labeled Rex sessions appear first, ranked by recency; remaining projects are ranked by Rander's frecency score. The launcher reuses a matching session or creates a shell session in the project and records successful selections. Without Rander, it falls back to alphabetical ordering within the two groups. If multiple Rex apps are connected, choose the destination app or supply `--client <id>`. Rex Remote Control must be enabled for session switching. Chezmoi builds `rander` from a pinned source revision and installs it into `~/.local/bin`; on macOS, its frecency database uses `~/Library/Application Support/rander` (or an absolute `XDG_STATE_HOME`). The database is local and not tracked. In Rex, press `Ctrl+A`, then `Ctrl+Space` to open the launcher in a floating pane. Plain `Ctrl+Space` still reaches Neovim; press `Ctrl+A` twice to send one `Ctrl+A` to the current terminal.
+
+## Rex
+
+Chezmoi installs the verified universal Rex preview build 2200 on macOS 15 or newer if Rex is missing from `/Applications` and `~/Applications`. Existing copies and application settings are left alone. Open Rex once, set its default shell to `/opt/local/bin/nu`, and enable Remote Control for the project launcher. Rex provides its own CLI; use its built-in updater for subsequent releases.
 
 ## Neovim
 
