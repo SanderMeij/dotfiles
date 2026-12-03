@@ -1,0 +1,4 @@
+pi:
+  packages:
+    - npm:@juicesharp/rpiv-ask-user-question@2.13.8
+    - npm:pi-web-access

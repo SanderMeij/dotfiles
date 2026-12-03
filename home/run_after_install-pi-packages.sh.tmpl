@@ -1,0 +1,23 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+
+pi="$HOME/.pi/agent/bin/pi"
+if [ ! -x "$pi" ]; then
+    pi=$(command -v pi || :)
+fi
+if [ -z "$pi" ]; then exit 0; fi
+
+# Use Pi's package manager; don't overwrite the user's settings.json.
+settings="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/settings.json"
+configured=
+if [ -f "$settings" ]; then
+    configured=$(jq -r '(.packages // [])[] | if type == "string" then . else .source end' "$settings")
+fi
+for package in{{ range .pi.packages }} {{ . | quote }}{{ end }}; do
+    if ! printf '%s\n' "$configured" | grep -Fxq -- "$package"; then
+        "$pi" install "$package"
+    fi
+done
+{{ end -}}

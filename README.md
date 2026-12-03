@@ -57,6 +57,10 @@ Chezmoi installs `~/.config/skhd/skhdrc` for app-switching shortcuts. After appl
 
 Chezmoi installs Raycast to `/Applications` when writable, or `~/Applications` otherwise. It verifies the official download and leaves existing copies alone. Intel Macs get the compatible Raycast 1 build; Apple Silicon Macs get Raycast 2, which requires macOS Tahoe or later. Open Raycast yourself to finish its onboarding.
 
+## Pi
+
+Chezmoi installs missing Pi packages from [`home/.chezmoidata/pi.yaml`](home/.chezmoidata/pi.yaml) using `pi install`, without replacing existing agent settings. Pi itself must already be installed. The question extension enables interactive structured questions and choice dialogs. `pi-web-access` provides web search and page extraction and retains its existing unpinned declaration; reload Pi after installing a new package.
+
 ## Version control
 
 Git and Jujutsu use the same identity from [`home/.chezmoidata/vcs.yaml`](home/.chezmoidata/vcs.yaml) and use Neovim to edit commit messages. Per-repository settings can still override these defaults.
