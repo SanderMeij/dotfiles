@@ -25,7 +25,7 @@ The package list installs `fnm`, not Node.js itself. Chezmoi hooks install Rex a
 
 The shell config uses Nushell's default macOS directory (`~/Library/Application Support/nushell`). The two-sided prompt keeps the old colors, exit-status indicator, and Git status bubbles without requiring a multiplexer or a Git-status plugin. Use a Nerd Font in Rex to render the icons.
 
-Chezmoi generates the Atuin autoload script after applying the shell files. `Ctrl+R` opens Atuin history; the Up Arrow keeps its normal behavior. `Ctrl+E` opens Neovim in the current directory. Setup does not import history or log in to Atuin sync.
+Nushell uses vi editing mode, with a line cursor in insert mode and a block cursor in normal mode. Chezmoi generates the Atuin autoload script after applying the shell files. `Ctrl+R` opens Atuin history; the Up Arrow keeps its normal behavior. `Ctrl+E` opens Neovim in the current directory. Setup does not import history or log in to Atuin sync.
 
 In a fresh Nushell session, run `fnm install --lts --use` to install and activate Node.js. For a project with an `.envrc`, review the file and run `direnv allow` once to enable it. Carapace provides Tab completions for external commands.
 

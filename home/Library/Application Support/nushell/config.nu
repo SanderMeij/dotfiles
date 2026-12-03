@@ -1,6 +1,9 @@
 use rex-project.nu
 
 $env.config.show_banner = false
+$env.config.edit_mode = 'vi'
+$env.config.cursor_shape.vi_insert = 'line'
+$env.config.cursor_shape.vi_normal = 'block'
 
 $env.config.keybindings ++= [{
     name: open_neovim
