@@ -59,7 +59,9 @@ Chezmoi installs Raycast to `/Applications` when writable, or `~/Applications` o
 
 ## Pi
 
-Chezmoi installs missing Pi packages from [`home/.chezmoidata/pi.yaml`](home/.chezmoidata/pi.yaml) using `pi install`, without replacing existing agent settings. Pi itself must already be installed. The question extension enables interactive structured questions and choice dialogs. `pi-web-access` provides web search and page extraction and retains its existing unpinned declaration; reload Pi after installing a new package.
+Chezmoi installs missing Pi packages from [`home/.chezmoidata/pi.yaml`](home/.chezmoidata/pi.yaml) using `pi install`, without replacing existing agent settings. Pi itself must already be installed. The question extension enables interactive structured questions and choice dialogs. `pi-web-access` provides web search and page extraction and retains its existing unpinned declaration.
+
+[Prepare-copy](https://github.com/SanderMeij/pi-prepare-copy) stages labeled paste-ready snippets. Press `Ctrl+F` to copy one, or use `/copy-ready`. With multiple choices, use `Ctrl+P` / `Ctrl+N` or the arrow keys to select a snippet. The installer pins the extension revision and merges `tui.editor.cursorRight: ["right"]` into Pi's `keybindings.json`, leaving other actions intact. Right Arrow still moves the cursor. Reload Pi after installing a new package or changing bindings.
 
 ## Version control
 

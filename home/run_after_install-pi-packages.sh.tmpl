@@ -20,4 +20,20 @@ for package in{{ range .pi.packages }} {{ . | quote }}{{ end }}; do
         "$pi" install "$package"
     fi
 done
+
+# Reserve Ctrl+F for prepare-copy, keeping all unrelated keybindings.
+keybindings="${settings%/*}/keybindings.json"
+current='{}'
+if [ -f "$keybindings" ]; then
+    current=$(jq -sce 'if length == 1 and (.[0] | type == "object") then .[0] else error("Expected one keybindings object") end' "$keybindings")
+fi
+updated=$(printf '%s\n' "$current" | jq -c --argjson managed {{ .pi.keybindings | toJson | quote }} '. + $managed')
+if [ "$current" != "$updated" ]; then
+    mkdir -p "${keybindings%/*}"
+    tmp=$(mktemp "$keybindings.XXXXXX")
+    trap 'rm -f "$tmp"' EXIT
+    printf '%s\n' "$updated" | jq . > "$tmp"
+    mv "$tmp" "$keybindings"
+    trap - EXIT
+fi
 {{ end -}}
