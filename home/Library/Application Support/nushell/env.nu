@@ -4,6 +4,10 @@ use prompt.nu
 path add /opt/local/sbin /opt/local/bin
 path add ($nu.home-dir | path join .local bin)
 
+# The managed Pi launcher supplies its own Node runtime when executed.
+let pi_bin = ($nu.home-dir | path join .pi agent bin)
+if ($pi_bin | path exists) { path add $pi_bin }
+
 if not (which fnm | is-empty) {
     let fnm_env = (^fnm env --json | from json)
     load-env $fnm_env
