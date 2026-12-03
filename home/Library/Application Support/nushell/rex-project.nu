@@ -56,9 +56,18 @@ def select-client [height: string] {
 
 # Fuzzy-pick a local repository and open or reuse its Rex session.
 export def main [--root: path = ~/development, --client: string, --height: string = '40%'] {
-    let projects = (project-paths $root | each {|path| { label: (project-label $path), path: $path } })
-    if ($projects | is-empty) { error make { msg: 'No Git or Jujutsu projects found.' } }
-    let existing = (^rex ls --json | from json | get sessions | get label? | compact)
+    let current_id = if ($env.REX_BLOCK? | is-not-empty) {
+        ^rex whoami --json | from json | get session_id?
+    } else { null }
+    let sessions = (^rex ls --json | from json | get sessions)
+    let current_labels = ($sessions | where {|s| $s.session_id == $current_id } | get label? | compact)
+    let projects = (
+        project-paths $root
+        | each {|path| { label: (project-label $path), path: $path } }
+        | where {|p| $p.label not-in $current_labels }
+    )
+    if ($projects | is-empty) { error make { msg: 'No other Git or Jujutsu projects found.' } }
+    let existing = ($sessions | get label? | compact)
     let ordered = (rank-projects ($projects | get label) $existing)
     let selected = (pick $ordered 'Project> ' $height)
     if $selected == null { return }
