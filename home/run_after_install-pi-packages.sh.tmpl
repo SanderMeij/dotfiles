@@ -41,7 +41,7 @@ write_config_if_changed() {
 
 # Enable selected tools without replacing the inherited or explicit tool list.
 current=$(read_config "$settings")
-updated=$(printf '%s\n' "$current" | jq -c --argjson managed {{ .pi.enableTools | toJson | quote }} '
+updated=$(printf '%s\n' "$current" | jq -c --argjson managed {{ .pi.enableTools | toJson | quote }} --argjson preferences {{ .pi.settings | toJson | quote }} '
     def enable_tool($name):
         if . == null then ["+" + $name]
         elif type != "array" then error("defaultTools must be an array")
@@ -55,10 +55,11 @@ updated=$(printf '%s\n' "$current" | jq -c --argjson managed {{ .pi.enableTools 
     | if ($managed | index("codemode")) != null and ((.extensions // []) | index("-builtin:codemode")) != null then
         .extensions |= map(select(. != "-builtin:codemode"))
       else . end
+    | . + $preferences
 ')
 write_config_if_changed "$settings" "$current" "$updated"
 
-# Reserve Ctrl+F for prepare-copy, keeping all unrelated keybindings.
+# Merge managed shortcuts, keeping all unrelated keybindings.
 keybindings="${settings%/*}/keybindings.json"
 current=$(read_config "$keybindings")
 updated=$(printf '%s\n' "$current" | jq -c --argjson managed {{ .pi.keybindings | toJson | quote }} '. + $managed')

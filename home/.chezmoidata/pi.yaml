@@ -6,9 +6,17 @@ pi:
     - git:github.com/SanderMeij/pi-prepare-copy@2c1d874ee287bb98dcca9d3517e3eb7df9e133c6
   enableTools:
     - codemode
+  settings:
+    externalEditor: nvim
   keybindings:
     tui.editor.cursorRight:
       - right
+    tui.editor.historyPrevious:
+      - ctrl+p
+    tui.editor.historyNext:
+      - ctrl+n
+    app.editor.external:
+      - ctrl+g
     tui.select.up:
       - up
       - ctrl+p
