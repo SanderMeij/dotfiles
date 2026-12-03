@@ -21,19 +21,46 @@ for package in{{ range .pi.packages }} {{ . | quote }}{{ end }}; do
     fi
 done
 
+read_config() {
+    if [ -f "$1" ]; then
+        jq -sce 'if length == 1 and (.[0] | type == "object") then .[0] else error("Expected one JSON settings object") end' "$1"
+    else
+        printf '{}\n'
+    fi
+}
+
+write_config_if_changed() {
+    [ "$2" != "$3" ] || return 0
+    mkdir -p "${1%/*}"
+    tmp=$(mktemp "$1.XXXXXX")
+    trap 'rm -f "$tmp"' EXIT
+    printf '%s\n' "$3" | jq . > "$tmp"
+    mv "$tmp" "$1"
+    trap - EXIT
+}
+
+# Enable selected tools without replacing the inherited or explicit tool list.
+current=$(read_config "$settings")
+updated=$(printf '%s\n' "$current" | jq -c --argjson managed {{ .pi.enableTools | toJson | quote }} '
+    def enable_tool($name):
+        if . == null then ["+" + $name]
+        elif type != "array" then error("defaultTools must be an array")
+        elif any(.[]; type != "string") then error("defaultTools entries must be strings")
+        else
+            (if length == 0 or any(.[]; test("^[+-]") | not) then $name else "+" + $name end) as $entry
+            | map(select(. != ("-" + $name)))
+            | if index($name) != null or index("+" + $name) != null then . else . + [$entry] end
+        end;
+    .defaultTools |= (reduce $managed[] as $name (. ; enable_tool($name)))
+    | if ($managed | index("codemode")) != null and ((.extensions // []) | index("-builtin:codemode")) != null then
+        .extensions |= map(select(. != "-builtin:codemode"))
+      else . end
+')
+write_config_if_changed "$settings" "$current" "$updated"
+
 # Reserve Ctrl+F for prepare-copy, keeping all unrelated keybindings.
 keybindings="${settings%/*}/keybindings.json"
-current='{}'
-if [ -f "$keybindings" ]; then
-    current=$(jq -sce 'if length == 1 and (.[0] | type == "object") then .[0] else error("Expected one keybindings object") end' "$keybindings")
-fi
+current=$(read_config "$keybindings")
 updated=$(printf '%s\n' "$current" | jq -c --argjson managed {{ .pi.keybindings | toJson | quote }} '. + $managed')
-if [ "$current" != "$updated" ]; then
-    mkdir -p "${keybindings%/*}"
-    tmp=$(mktemp "$keybindings.XXXXXX")
-    trap 'rm -f "$tmp"' EXIT
-    printf '%s\n' "$updated" | jq . > "$tmp"
-    mv "$tmp" "$keybindings"
-    trap - EXIT
-fi
+write_config_if_changed "$keybindings" "$current" "$updated"
 {{ end -}}

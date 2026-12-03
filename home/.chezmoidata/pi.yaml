@@ -4,6 +4,8 @@ pi:
     - npm:@juicesharp/rpiv-ask-user-question@2.13.8
     - npm:pi-web-access
     - git:github.com/SanderMeij/pi-prepare-copy@2c1d874ee287bb98dcca9d3517e3eb7df9e133c6
+  enableTools:
+    - codemode
   keybindings:
     tui.editor.cursorRight:
       - right
