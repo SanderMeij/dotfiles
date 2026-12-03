@@ -9,3 +9,17 @@ pi:
   keybindings:
     tui.editor.cursorRight:
       - right
+    tui.select.up:
+      - up
+      - ctrl+p
+    tui.select.down:
+      - down
+      - ctrl+n
+    app.model.cycleForward:
+      - ctrl+shift+n
+    app.session.togglePath:
+      - alt+p
+    app.session.toggleNamedFilter:
+      - alt+n
+    app.models.toggleProvider:
+      - alt+t
