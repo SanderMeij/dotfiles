@@ -11,6 +11,18 @@ $env.config.keybindings ++= [{
     keycode: char_e
     mode: [emacs, vi_normal, vi_insert]
     event: { send: executehostcommand, cmd: 'nvim' }
+}, {
+    name: complete_history_hint
+    modifier: control
+    keycode: char_f
+    mode: [emacs, vi_normal, vi_insert]
+    event: {
+        until: [
+            { send: historyhintcomplete }
+            { send: menuright }
+            { send: right }
+        ]
+    }
 }]
 
 if not (which direnv | is-empty) {
