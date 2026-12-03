@@ -35,6 +35,8 @@ Run `rex-project` in Nushell to select a Git or Jujutsu project with `fzf`. It s
 
 Chezmoi deploys the config to `~/.config/nvim`. Review `chezmoi diff` before applying if you already have a Neovim config. On first launch, `vim.pack` downloads the plugin revisions in `nvim-pack-lock.json`.
 
+`Ctrl+Space` opens the file picker. With Rander installed, it prioritizes other open files by recency and then ranks remaining files by frecency within the working directory. It records visits to normal file buffers and excludes the current file from this picker. Hidden/ignored toggles and switching to live grep still work. Without Rander, Snacks' built-in frecency ranking is used.
+
 On interactive startup, `nvim-treesitter` installs missing parsers for Bash, CSS, Go, HTML, JavaScript/JSX, JSON, Python, Rust, TOML, TypeScript/TSX, and YAML in the background. Headless runs don't install parsers.
 
 Use `:TSInstall <language>` for additional languages and `:TSUpdate` after updating `nvim-treesitter`.

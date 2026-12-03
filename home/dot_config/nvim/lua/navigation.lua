@@ -1,4 +1,6 @@
 local snacks = require("snacks")
+local ranking = require("file_ranking")
+local use_rander = ranking.setup()
 
 local function switch_to(source)
 	return function(picker)
@@ -30,7 +32,9 @@ snacks.setup({
 				hidden = true,
 				exclude = { ".jj", ".lake" },
 				layout = { preset = "dropdown", preview = false },
-				matcher = { frecency = true, sort_empty = true },
+				finder = use_rander and ranking.finder or nil,
+				matcher = { frecency = not use_rander, sort_empty = true },
+				sort = use_rander and { fields = { "idx" } } or nil,
 				win = { input = { keys = { ["<C-Space>"] = { switch_to("grep"), mode = { "i", "n" } } } } },
 			},
 			grep = {
